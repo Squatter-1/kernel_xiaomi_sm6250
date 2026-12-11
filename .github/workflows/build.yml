@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p $HOME/clang
           cd $HOME/clang
-          bash <(curl -s "https://githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S
+          bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S
 
       - name: Configure and Build Kernel
         run: |
