@@ -16,6 +16,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex git libelf-dev libssl-dev python-is-python3 python3 tar unzip wget zip
+          sudo apt-get install -y bc bison build-essential ccache curl flex git libelf-dev libssl-dev python-is-python3 python3 tar unzip wget zip binutils-aarch64-linux-gnu gcc-arm-linux-gnueabi zstd
 
       - name: Download Neutron Clang
         run: |
@@ -30,10 +31,10 @@ jobs:
           export SUBARCH=arm64
           DEFCONFIG=$(find arch/arm64/configs -name "*miatoll*defconfig" | head -n 1 | sed 's|arch/arm64/configs/||')
           echo "Found defconfig: $DEFCONFIG"
-          make O=out CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- $DEFCONFIG
+          make O=out CC=clang LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- $DEFCONFIG
           ./scripts/config --file out/.config -e USB_CONFIGFS_F_UAC1 -e USB_CONFIGFS_F_UAC2 -d MODULE_SIG_FORCE
-          make O=out CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- olddefconfig
-          make -j$(nproc) O=out CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
+          make O=out CC=clang LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- olddefconfig
+          make -j$(nproc) O=out CC=clang LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 
       - name: Package AnyKernel3
         run: |
