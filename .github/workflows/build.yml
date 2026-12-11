@@ -15,17 +15,10 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential ccache curl flex git libelf-dev libssl-dev python-is-python3 python3 tar unzip wget zip binutils-aarch64-linux-gnu gcc-arm-linux-gnueabi zstd
-
-      - name: Download Neutron Clang
-        run: |
-          mkdir -p $HOME/clang
-          cd $HOME/clang
-          bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S
+          sudo apt-get install -y bc bison build-essential ccache curl flex git libelf-dev libssl-dev python-is-python3 python3 tar unzip wget zip binutils-aarch64-linux-gnu gcc-arm-linux-gnueabi zstd clang lld llvm
 
       - name: Configure and Build Kernel
         run: |
-          export PATH="$HOME/clang/bin:$PATH"
           export ARCH=arm64
           export SUBARCH=arm64
           DEFCONFIG=$(find arch/arm64/configs -name "*miatoll*defconfig" | head -n 1 | sed 's|arch/arm64/configs/||')
