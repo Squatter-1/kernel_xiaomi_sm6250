@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p $HOME/clang
           cd $HOME/clang
-          bash <(curl -s "https://githubusercontent.com") -S
+          bash <(curl -s "https://githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S
 
       - name: Configure and Build Kernel
         run: |
@@ -37,7 +37,7 @@ jobs:
 
       - name: Package AnyKernel3
         run: |
-          git clone --depth=1 https://github.com AnyKernel3
+          git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git AnyKernel3
           sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh
           sed -i 's!block=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;!block=auto;!g' AnyKernel3/anykernel.sh
           sed -i 's/is_slot_device=0;/is_slot_device=auto;/g' AnyKernel3/anykernel.sh
